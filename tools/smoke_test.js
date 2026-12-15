@@ -282,4 +282,36 @@ assert(PinExtract.cleanTitle('x'.repeat(200)).length === 80, 'длина огр�
 assert(PinExtract.cleanTitle('   ') === '', 'пустое → пустая строка');
 assert(PinExtract.cleanTitle(null) === '', 'null → пустая строка');
 
+// 10) story-страница с видео только в HLS: обложка не подменяет видео (регресс ревью Codex)
+const hlsOnly = PinExtract.fromData({
+  id: '424242',
+  storyPinData: {
+    pages: [
+      {
+        blocks: [
+          {
+            video: { videoList: { v_hlsv3: { url: 'https://v1.pinimg.com/videos/mc/hls/aa/bb.m3u8', width: 720, height: 1280 } } },
+            image: { images: { '736x': { url: 'https://i.pinimg.com/736x/aa/bb/cc.jpg', width: 736, height: 736 } } },
+          },
+        ],
+      },
+    ],
+  },
+}, '424242');
+assert(hlsOnly.length === 1 && hlsOnly[0].type === 'video' && hlsOnly[0].unavailable === true,
+  'HLS-страница распознана как видео, а не обложка');
+assert(!hlsOnly[0].url && hlsOnly[0].hlsUrls?.length === 1, 'слайд отдаёт hlsUrls без url обложки');
+
+// 11) обычная картиночная страница без m3u8 не становится видео
+const imagePage = PinExtract.fromData({
+  id: '515151',
+  storyPinData: {
+    pages: [
+      { blocks: [ { image: { images: { '1200x': { url: 'https://i.pinimg.com/1200x/aa/bb/dd.jpg', width: 1200, height: 1200 } } } } ] },
+    ],
+  },
+}, '515151');
+assert(imagePage.length === 1 && imagePage[0].type === 'image' && imagePage[0].url,
+  'картиночная страница остаётся картинкой');
+
 console.log('SMOKE-OK');

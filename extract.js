@@ -154,12 +154,21 @@
     const pages = pin.storyPinData?.pages || pin.story_pin_data?.pages
       || pin.carouselData?.carousel_slots || pin.carousel_data?.carousel_slots;
     if (Array.isArray(pages)) {
-      return pages.map((page, i) =>
-        slideFromEntries(collectMedia(page), i + 1, { expectsVideo: Boolean(page.is_video || page.videos), title }));
+      return pages.map((page, i) => {
+        const entries = collectMedia(page);
+        // Признак видео-страницы: is_video/videos или хотя бы один m3u8 в
+        // блоке — тогда обложка не должна подменить видео-слайд.
+        const expectsVideo = Boolean(page.is_video || page.videos)
+          || entries.some(entry => mediaExt(entry.url) === 'm3u8');
+        return slideFromEntries(entries, i + 1, { expectsVideo, title });
+      });
     }
     const own = { images: pin.images, videos: pin.videos, video: pin.video, embed: pin.embed };
     if (own.images || own.videos || own.video || own.embed) {
-      return [slideFromEntries(collectMedia(own), 1, { expectsVideo: Boolean(pin.is_video), title })];
+      const entries = collectMedia(own);
+      const expectsVideo = Boolean(pin.is_video)
+        || entries.some(entry => mediaExt(entry.url) === 'm3u8');
+      return [slideFromEntries(entries, 1, { expectsVideo, title })];
     }
     return [];
   }
