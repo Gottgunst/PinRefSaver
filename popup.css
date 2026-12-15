@@ -1,0 +1,174 @@
+/* Попап Pin Ref Saver — «картотека референсов»: тёплая бумага, чернильный
+   текст, глубокий бирюзово-зелёный акцент, моноширинные каталожные плашки. */
+
+:root {
+  --paper: #f4f1ea;
+  --card: #fffdf8;
+  --ink: #26221b;
+  --muted: #7d766a;
+  --hairline: #e3dccb;
+  --thumb-bg: #efeadd;
+  --accent: #0e6f66;
+  --accent-dark: #0a574f;
+  --accent-tint: #e7f1ef;
+  --danger: #b3261e;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+header img {
+  border-radius: 6px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+#status {
+  margin: 10px 0;
+  color: var(--muted);
+  font: 500 11px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+#status[data-kind='error'] {
+  color: var(--danger);
+}
+
+#download-all {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 9px 0;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 13px/1 inherit;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+}
+
+#download-all:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+#download-all:disabled { opacity: 0.55; cursor: progress; }
+#download-all[hidden] { display: none; }
+
+#slides {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.thumb {
+  flex: 0 0 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+  color: var(--muted);
+  font: 500 10px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meta { flex: 1; min-width: 0; }
+
+.title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  padding: 1px 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  color: var(--muted);
+  font: 500 9px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.5px;
+}
+
+.note {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.slide button {
+  padding: 6px 12px;
+  border: 1px solid #c9c1ae;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 12px/1 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.slide button:hover {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent-dark);
+}
+
+.slide button:disabled { opacity: 0.5; cursor: default; }
+
+footer {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font: 500 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}

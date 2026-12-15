@@ -1,0 +1,104 @@
+{
+  "manifest_version": 3,
+  "name": "Pin Ref Saver",
+  "version": "1.0.0",
+  "description": "Скачивает видео, GIF и картинки с Pinterest для сбора референсов. Без лимитов.",
+  "permissions": ["downloads", "contextMenus"],
+  "host_permissions": [
+    "https://*.pinimg.com/*",
+    "https://*.pinterest.com/*",
+    "https://*.pinterest.de/*",
+    "https://*.pinterest.co.uk/*",
+    "https://*.pinterest.fr/*",
+    "https://*.pinterest.es/*",
+    "https://*.pinterest.it/*",
+    "https://*.pinterest.ca/*",
+    "https://*.pinterest.au/*",
+    "https://*.pinterest.in/*",
+    "https://*.pinterest.co.kr/*",
+    "https://*.pinterest.jp/*",
+    "https://*.pinterest.br/*",
+    "https://*.pinterest.ru/*",
+    "https://*.pinterest.ch/*",
+    "https://*.pinterest.se/*",
+    "https://*.pinterest.nl/*",
+    "https://*.pinterest.be/*",
+    "https://*.pinterest.at/*",
+    "https://*.pinterest.dk/*",
+    "https://*.pinterest.no/*",
+    "https://*.pinterest.fi/*",
+    "https://*.pinterest.gr/*",
+    "https://*.pinterest.hu/*",
+    "https://*.pinterest.ie/*",
+    "https://*.pinterest.pl/*",
+    "https://*.pinterest.cz/*",
+    "https://*.pinterest.pt/*",
+    "https://*.pinterest.ro/*",
+    "https://*.pinterest.za/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pin Ref Saver",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.au/*",
+        "https://*.pinterest.in/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.br/*",
+        "https://*.pinterest.ru/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.be/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.no/*",
+        "https://*.pinterest.fi/*",
+        "https://*.pinterest.gr/*",
+        "https://*.pinterest.hu/*",
+        "https://*.pinterest.ie/*",
+        "https://*.pinterest.pl/*",
+        "https://*.pinterest.cz/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.ro/*",
+        "https://*.pinterest.za/*"
+      ],
+      "js": ["extract.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "download-current": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Скачать медиа текущего пина"
+    }
+  }
+}
